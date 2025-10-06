@@ -1,0 +1,107 @@
+.MMM-LocalPhotos {
+  position: relative;
+  min-width: 300px;
+  min-height: 300px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.MMM-LocalPhotos .loading {
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+}
+
+/* Slideshow container */
+.MMM-LocalPhotos .slideshow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image wrapper - handles image transitions */
+.image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-duration, 2s) ease-in-out;
+  will-change: opacity;
+  transform: translateZ(0); /* Hardware acceleration */
+  backface-visibility: hidden; /* Prevents flickering */
+}
+
+/* Active image is visible */
+.image-wrapper.active {
+  opacity: 1;
+}
+
+/* Next image about to transition */
+.image-wrapper.next {
+  opacity: 0;
+}
+
+/* Exiting image - stays visible while fading out */
+.image-wrapper.exiting {
+  opacity: 0;
+}
+
+/* Images inside wrappers */
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--fill-mode, cover);
+  object-position: center;
+}
+
+/* Images of different orientations */
+.image-wrapper img.landscape,
+.image-wrapper img.portrait,
+.image-wrapper img.square {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--fill-mode, cover);
+}
+
+/* Timestamp and info display */
+.MMM-LocalPhotos .info {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px 0 0 0;
+  font-size: 0.8em;
+}
+
+.MMM-LocalPhotos .info.auto {
+  position: relative;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+/* Fullscreen mode adjustments */
+.region.fullscreen .MMM-LocalPhotos {
+  position: static;
+  width: 100vw;
+  height: 100vh;
+}
+
+.region.fullscreen .image-wrapper img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: var(--fill-mode, cover);
+}

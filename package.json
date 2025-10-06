@@ -1,0 +1,35 @@
+{
+  "name": "mmm-localphotos",
+  "version": "1.0.0",
+  "description": "MagicMirror² module to display photos from a local folder",
+  "license": "MIT",
+  "author": "YOUR_NAME",
+  "contributors": [
+    "YOUR_NAME"
+  ],
+  "scripts": {
+    "install-prod": "npm install --no-audit --no-fund --no-update-notifier --only=prod --omit=dev",
+    "lint:js": "eslint . --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/MMM-LocalPhotos"
+  },
+  "keywords": [
+    "MagicMirror",
+    "LocalPhotos",
+    "photos",
+    "slideshow"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "exif-parser": "^0.1.12",
+    "exif-reader": "^2.0.0",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}

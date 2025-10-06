@@ -1,0 +1,8 @@
+node_modules/
+uploads/
+cache/*
+.vscode/
+!cache/keep.txt
+package-lock.json
+.idea
+.DS_Store
